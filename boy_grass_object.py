@@ -14,6 +14,22 @@ class Grass:
     def update (self):
         pass
 
+class Boy:
+    def __init__(self):
+        self.x=random.randint(0, 400)
+        self.frame=0
+        self.image=load_image('run_animation.png')
+
+    def draw(self):
+        self.image.clip_draw(self.frame*100,0,100,100,self.x,90)
+
+    def update (self):
+        self.x +=5
+        if self.x >800:
+            self.x=0
+        self.frame=(self.frame+1)%8
+
+
 
 
 
