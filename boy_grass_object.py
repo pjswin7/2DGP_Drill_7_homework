@@ -47,9 +47,6 @@ class Zombie:
 
 
 
-
-
-
 def handle_events():
     global running
     events = get_events()
@@ -61,11 +58,29 @@ def handle_events():
 
 
 
+def reset_world():
+    pass
+
+
+
+def update_world():
+    pass
+
+
+def render_world():
+    pass
+
+
+
+
+
 
 open_canvas()
 
 running =True
 reset_world()
+
+
 
 while running:
     handle_events()
