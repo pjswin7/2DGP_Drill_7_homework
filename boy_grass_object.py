@@ -19,6 +19,15 @@ def handle_events():
 
 open_canvas()
 
+running =True
+reset_world()
+
+while running:
+    handle_events()
+    update_world()
+    render_world()
+    delay(0.05)
+
 
 
 close_canvas()
