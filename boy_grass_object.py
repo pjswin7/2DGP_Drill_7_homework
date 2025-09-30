@@ -45,6 +45,27 @@ class Zombie:
                                 self.x, self.y,frame_width//2,frame_height//2)
 
 
+class SmallBall:
+    def __init__(self,ground_top):
+        self.image=load_image('ball21x21.png')
+        self.x,self.y=random.randint(0,800),599
+        self.speed=random.randint(5,20)
+        self.ground_top=ground_top
+        self.stop=False
+
+    def update(self):
+        if not self.stop:
+            self.y -=self.speed
+            if self.y <=self.ground_top +10:
+                self.y=self.ground_top +10
+                self.stop=True
+
+    def draw(self):
+        self.image.draw(self.x,self.y)
+
+
+
+
 
 
 def handle_events():
@@ -87,7 +108,6 @@ def render_world():
     for o in world:
         o.draw()
     update_canvas()
-    update_world()
     pass
 
 
