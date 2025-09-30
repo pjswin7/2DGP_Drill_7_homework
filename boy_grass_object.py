@@ -25,8 +25,6 @@ class Boy:
 
     def update (self):
         self.x +=5
-        if self.x >800:
-            self.x=0
         self.frame=(self.frame+1)%8
 
 
