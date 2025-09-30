@@ -46,7 +46,7 @@ class Zombie:
 
 
 class SmallBall:
-    def __init__(self,ground_top):
+    def __init__(self,ground_top): # ground+top은 바닥에 멈춰야 하는 공의 y조표
         self.image=load_image('ball21x21.png')
         self.x,self.y=random.randint(0,800),599
         self.speed=random.randint(5,20)
@@ -106,11 +106,19 @@ def reset_world():
     grass=Grass()
     world.append(grass)
 
+    ground_top=30+grass.image.h//2
+
     team=[Boy()for _ in range(11)]
     world +=team
 
     zombie=Zombie()
     world.append(zombie)
+
+    for _ in range(20):
+        if random.randint(0, 1) == 0:
+            world.append(SmallBall(ground_top))
+        else:
+            world.append(BigBall(ground_top))
     pass
 
 
