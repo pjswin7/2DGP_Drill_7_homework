@@ -59,15 +59,34 @@ def handle_events():
 
 
 def reset_world():
+    global running, world
+    running = True
+    world=[]
+
+    grass=Grass()
+    world.append(grass)
+
+    team=[Boy()for _ in range(11)]
+    world +=team
+
+    zombie=Zombie()
+    world.append(zombie)
     pass
 
 
 
 def update_world():
+    for o in world:
+        o.update()
+
     pass
 
 
 def render_world():
+    clear_canvas()
+    for o in world:
+        o.draw()
+    update_world()
     pass
 
 
