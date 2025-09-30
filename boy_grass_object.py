@@ -64,6 +64,25 @@ class SmallBall:
         self.image.draw(self.x,self.y)
 
 
+class BigBall:
+    def __init__(self,ground_top):
+        self.image=load_image('ball41x41.png')
+        self.x,self.y=random.randint(0,800),599
+        self.speed=random.randint(5,20)
+        self.ground_top=ground_top
+        self.stop=False
+
+    def update(self):
+        if not self.stop:
+            self.y -=self.speed
+            if self.y <=self.ground_top +20:
+                self.y=self.ground_top +20
+                self.stop=True
+
+    def draw(self):
+        self.image.draw(self.x,self.y)
+
+
 
 
 
