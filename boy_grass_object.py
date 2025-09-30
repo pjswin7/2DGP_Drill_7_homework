@@ -16,8 +16,8 @@ class Grass:
 
 class Boy:
     def __init__(self):
-        self.x=random.randint(0, 400)
-        self.frame=0
+        self.x, self.y = random.randint(100, 700), 90
+        self.frame = random.randint(0, 7)
         self.image=load_image('run_animation.png')
 
     def draw(self):
