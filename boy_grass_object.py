@@ -46,10 +46,10 @@ class Zombie:
 
 
 class SmallBall:
-    def __init__(self,ground_top): # ground+top은 바닥에 멈춰야 하는 공의 y조표
+    def __init__(self,ground_top):      # ground+top은 바닥에 멈춰야 하는 공의 y조표
         self.image=load_image('ball21x21.png')
         self.x,self.y=random.randint(0,800),599
-        self.speed=random.randint(5,20)
+        self.speed=random.randint(5,20)  # 속도 랜덤
         self.ground_top=ground_top
         self.stop=False
 
